@@ -21,6 +21,11 @@ module VerifiableAttributes
     attribute_verified?(:identifier)
   end
 
+  # A mark stops counting once its value changes, so this checks every mark against the current value.
+  def any_attribute_verified?
+    VERIFIABLE_ATTRIBUTES.any? { |attribute| attribute_verified?(attribute) }
+  end
+
   # A verified session can read the contact's conversations. Callers use this to remove the flag
   # from sessions that did not prove the contact's identity. It clears every inbox except the kept session.
   def clear_verified_sessions(keep: nil)
